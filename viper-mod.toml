@@ -1,0 +1,8 @@
+# What the VIper marketplace needs to know about this mod. The version is the one in Cargo.toml.
+id = "jasons-house-restored"
+dll = "viper_jasons_house_restored.dll"
+ui = "viper_jasons_house_restored.ui.html"
+name = "Jason's House Restored"
+description = "Restores Jason's Leonida Keys stilt house as a full safehouse after Chapter 1 without police surveillance or story-flag edits. Unlocks house doors via CDoorSystem slot 12, keeps the interior uncapped and pinned, clears police watchers/cruisers within 95 m with a Zero-Heat home safe zone, pauses automatically during active story missions, and adds Bed Sleep & Save, 3-slot Wardrobe, Weapon & Ammo Stash, Driveway Vehicle Persistence, Map Blip, and Fast Travel. Press Alt+J to open the menu (rebindable)."
+license = "GPL-3.0-or-later"
+abi = 2

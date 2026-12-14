@@ -1,0 +1,28 @@
+[package]
+name = "viper-jasons-house-restored"
+description = "Restores Jason's Keys house after Chapter 1 without police surveillance, unlocking doors via CDoorSystem slot 12, pinning the interior, and adding full safehouse features."
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[lib]
+name = "viper_jasons_house_restored"
+crate-type = ["cdylib"]
+
+[dependencies]
+viper = { git = "https://github.com/viper-community/viper", rev = "0983f6727c8e6752ee35600beb994f778d977ab7" }
+viper-rt = { git = "https://github.com/viper-community/viper", rev = "0983f6727c8e6752ee35600beb994f778d977ab7" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

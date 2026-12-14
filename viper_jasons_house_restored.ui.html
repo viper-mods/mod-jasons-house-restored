@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jason's House Restored Settings</title>
+<style>
+  :root {
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hi: rgba(255, 255, 255, 0.18);
+    --text: #f4f6fb;
+    --text-dim: #9aa4bf;
+    --text-muted: #687391;
+    --pink: #ff3e8a;
+    --amber: #ff9a44;
+    --cyan: #22d3ee;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: transparent;
+    color: var(--text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 2px;
+  }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .toggle-list { display: flex; flex-direction: column; gap: 12px; }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .toggle-copy strong { display: block; font-size: 13px; font-weight: 600; }
+  .toggle-copy span { font-size: 11.5px; color: var(--text-dim); }
+  .switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+  .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .track {
+    width: 40px; height: 22px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid var(--border-hi);
+    position: relative;
+    transition: background 0.18s ease;
+  }
+  .thumb {
+    position: absolute; top: 2px; left: 2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff;
+    transition: transform 0.18s ease;
+  }
+  .switch input:checked + .track {
+    background: linear-gradient(135deg, var(--pink), var(--amber));
+    border-color: transparent;
+  }
+  .switch input:checked + .track .thumb { transform: translateX(18px); }
+  .range-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .range-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .range-head strong { font-size: 13px; font-weight: 600; }
+  .range-val {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--amber);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 154, 68, 0.12);
+    border: 1px solid rgba(255, 154, 68, 0.3);
+  }
+  .range-sub { font-size: 11.5px; color: var(--text-dim); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 11px; font-weight: 500; color: var(--text-dim); }
+  input[type="text"] {
+    width: 100%;
+    background: rgba(10, 12, 19, 0.85);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 7px 9px;
+    font-size: 12.5px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  input[type="text"]:focus { border-color: var(--pink); }
+  .preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(10, 12, 19, 0.6);
+    border: 1px solid var(--border);
+  }
+  .preview-text { font-size: 12px; color: var(--text-dim); }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .pill.on {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--green);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .status { font-size: 12px; color: var(--text-muted); }
+  .status.ok { color: var(--green); }
+  .status code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .actions { display: flex; gap: 8px; }
+  button {
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.15s ease;
+  }
+  button:hover { border-color: rgba(255, 255, 255, 0.32); }
+  button.primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--pink), var(--amber));
+    color: #fff;
+  }
+  button:active { transform: scale(0.98); }
+</style>
+</head>
+<body>
+  <div class="stack">
+    <div class="card">
+      <div class="section-title">House Restoration &amp; Story Safety</div>
+      <div class="toggle-list">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Restore Jason's House</strong>
+            <span>Unlock Key Lento doors (CDoorSystem slot 12) and keep the stilt house interior loaded &amp; pinned.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="restore_house" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Pause During Missions</strong>
+            <span>Automatically suspend overrides while a story mission is active. Never edits story flags.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="pause_during_missions" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Post-Chapter 1 Surveillance &amp; Safe Zone</div>
+      <div class="toggle-list">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Police Surveillance Sweep</strong>
+            <span>Clear police watchers and patrol cruisers near Jason's house (keeps your car &amp; driveway car safe).</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="surveillance_sweep" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Zero-Heat Home Safe Zone</strong>
+            <span>Ignore police &amp; clear wanted level while home; restores your exact prior state when you leave.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="zero_heat_zone" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="range-row">
+          <div class="range-head">
+            <strong>Surveillance Sweep &amp; Safe Zone Radius</strong>
+            <span class="range-val" id="radiusLabel">95 m</span>
+          </div>
+          <input type="range" id="sweep_radius_m" min="50" max="150" step="5" value="95" />
+          <span class="range-sub">Recommended: 95 m (covers Key Lento house, deck, driveway, and approach road).</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Safehouse Features &amp; Controls</div>
+      <div class="toggle-list">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Safehouse Map Blip</strong>
+            <span>Show Jason's House icon on the map (turn off if you already use the Safehouses mod blip).</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="show_blip" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <strong>In-House Interactive Prompts</strong>
+            <span>Show [E] / D-Pad Right prompts for Porch Warp, Bed Sleep &amp; Save, Wardrobe, and Weapon Stash.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="interact_prompts" checked />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="key_menu">In-Game Menu Hotkey</label>
+            <input type="text" id="key_menu" value="Alt+J" placeholder="Alt+J" />
+          </div>
+          <div class="field">
+            <label for="key_interact">Interact Key</label>
+            <input type="text" id="key_interact" value="E" placeholder="E" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview">
+      <span class="preview-text" id="previewText">Restored · 95 m sweep · Zero-Heat · Alt+J menu</span>
+      <span class="pill on" id="previewBadge">Active</span>
+    </div>
+
+    <div class="footer">
+      <div class="status" id="status">Saved to <code>mods/viper_jasons_house_restored.toml</code></div>
+      <div class="actions">
+        <button type="button" id="resetBtn">Defaults</button>
+        <button type="button" class="primary" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  function clampRadius(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 95;
+    return Math.max(50, Math.min(150, Math.round(n / 5) * 5));
+  }
+
+  function updatePreview() {
+    const restored = $("restore_house").checked;
+    const sweep = $("surveillance_sweep").checked;
+    const heat = $("zero_heat_zone").checked;
+    const radius = clampRadius($("sweep_radius_m").value);
+    const menu = $("key_menu").value.trim() || "Alt+J";
+    $("radiusLabel").textContent = `${radius} m`;
+    const parts = [
+      restored ? "House Restored" : "Paused",
+      sweep ? `${radius} m sweep` : "sweep off",
+      heat ? "Zero-Heat" : "normal wanted",
+      `${menu} menu`,
+    ];
+    $("previewText").textContent = parts.join(" · ");
+    $("previewBadge").textContent = restored ? "Restored" : "Disabled";
+    $("previewBadge").className = restored ? "pill on" : "pill";
+  }
+
+  function boolOr(val, fallback) {
+    return val !== undefined ? Boolean(val) : fallback;
+  }
+
+  function applyState(parsed) {
+    const keys = parsed.keys || {};
+    const mod = parsed.mod || {};
+    $("key_menu").value = keys.menu || "Alt+J";
+    $("key_interact").value = keys.house_interact || "E";
+    $("restore_house").checked = boolOr(mod.restore_house, true);
+    $("surveillance_sweep").checked = boolOr(mod.surveillance_sweep, true);
+    $("zero_heat_zone").checked = boolOr(mod.zero_heat_zone, true);
+    $("pause_during_missions").checked = boolOr(mod.pause_during_missions, true);
+    $("show_blip").checked = boolOr(mod.show_blip, true);
+    $("interact_prompts").checked = boolOr(mod.interact_prompts, true);
+    $("sweep_radius_m").value = clampRadius(mod.sweep_radius_m !== undefined ? mod.sweep_radius_m : 95);
+    updatePreview();
+  }
+
+  function collectParsed() {
+    return {
+      keys: {
+        menu: ($("key_menu").value || "Alt+J").trim(),
+        house_interact: ($("key_interact").value || "E").trim(),
+      },
+      mod: {
+        restore_house: $("restore_house").checked,
+        surveillance_sweep: $("surveillance_sweep").checked,
+        zero_heat_zone: $("zero_heat_zone").checked,
+        pause_during_missions: $("pause_during_missions").checked,
+        show_blip: $("show_blip").checked,
+        interact_prompts: $("interact_prompts").checked,
+        sweep_radius_m: clampRadius($("sweep_radius_m").value),
+      },
+    };
+  }
+
+  [
+    "restore_house",
+    "surveillance_sweep",
+    "zero_heat_zone",
+    "pause_during_missions",
+    "show_blip",
+    "interact_prompts",
+  ].forEach((id) => $(id).addEventListener("change", updatePreview));
+  $("sweep_radius_m").addEventListener("input", updatePreview);
+  ["key_menu", "key_interact"].forEach((id) => $(id).addEventListener("input", updatePreview));
+
+  $("saveBtn").addEventListener("click", () => {
+    if (window.viperMod && window.viperMod.saveParsed) {
+      window.viperMod.saveParsed(collectParsed());
+    }
+    const st = $("status");
+    st.textContent = "Settings saved!";
+    st.className = "status ok";
+    setTimeout(() => {
+      st.innerHTML = "Saved to <code>mods/viper_jasons_house_restored.toml</code>";
+      st.className = "status";
+    }, 2200);
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    applyState({
+      keys: { menu: "Alt+J", house_interact: "E" },
+      mod: {
+        restore_house: true,
+        surveillance_sweep: true,
+        zero_heat_zone: true,
+        pause_during_missions: true,
+        show_blip: true,
+        interact_prompts: true,
+        sweep_radius_m: 95,
+      },
+    });
+  });
+
+  updatePreview();
+  if (window.viperMod && window.viperMod.onConfig) {
+    window.viperMod.onConfig((_raw, parsed) => applyState(parsed));
+  }
+</script>
+</body>
+</html>
